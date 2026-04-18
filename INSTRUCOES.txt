@@ -1,0 +1,29 @@
+Rede Assistência — como executar
+================================
+
+Requisitos: Node.js 18+ (recomendado 20+).
+
+1) Backend (API + banco SQLite + WebSocket)
+   cd server
+   npm install
+   copy .env.example .env   (opcional; já existe .env de desenvolvimento)
+   npm run seed             (cria usuários demo; senha: demo123)
+   npm start                (http://localhost:4000)
+
+2) Frontend (interface web)
+   cd client
+   npm install
+   npm run dev              (http://localhost:5173)
+
+   NÃO abra client/index.html pelo Explorer (duplo clique): a tela fica vazia.
+   Sempre use "npm run dev" e o endereço http://localhost:5173
+
+3) Acesse http://localhost:5173 — cadastre-se ou use:
+   maria.silva@exemplo.org / demo123
+   joao.santos@exemplo.org / demo123
+   ana.costa@exemplo.org / demo123
+
+Dados: pasta server/data/app.db
+Arquivos enviados: pasta server/uploads
+
+Produção: altere JWT_SECRET, use HTTPS e revise CORS (CLIENT_ORIGIN).

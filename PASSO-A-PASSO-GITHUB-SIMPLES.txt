@@ -1,0 +1,166 @@
+================================================================================
+  PASSO A PASSO BEM DETALHADO — O QUE FAZER NA TELA DO GITHUB E NO SEU PC
+================================================================================
+
+Você já fez a parte mais difícil: criou o repositório "ProjetoGrace" no GitHub.
+A URL dele é:
+  https://github.com/CleberAntunes0415/ProjetoGrace
+
+Agora falta UMA coisa: colocar os arquivos do seu projeto (pasta grace no Desktop)
+DENTRO desse repositório. O GitHub sozinho não "puxa" os arquivos do seu computador;
+você precisa ENVIAR (dar "push") pelo programa Git.
+
+--------------------------------------------------------------------------------
+PARTE 0 — O que é aquela tela cheia de comandos no GitHub?
+--------------------------------------------------------------------------------
+
+O GitHub mostra comandos como "echo", "git init", etc. para quem está COMEÇANDO
+um projeto do ZERO na pasta do computador.
+
+NO SEU CASO: você JÁ TEM o projeto pronto na pasta:
+  C:\Users\Notebook\Desktop\grace
+
+Então você NÃO precisa seguir aquele bloco que começa com "echo "# ProjetoGrace"...".
+Ignore essa parte da página ou role a página até achar a seção sobre "push
+an existing repository" (repositório existente) — ou simplesmente use só os
+comandos que estão no FINAL deste arquivo (Parte 3).
+
+--------------------------------------------------------------------------------
+PARTE 1 — Instalar o Git no Windows (se ainda não tiver)
+--------------------------------------------------------------------------------
+
+1. Abra o site: https://git-scm.com/download/win
+2. Baixe o instalador e instale (pode deixar as opções padrão, só clicando Avançar).
+3. Feche e abra de novo o Cursor (ou o PowerShell) depois de instalar.
+
+Para testar se deu certo:
+  - Abra o PowerShell (ou o terminal integrado do Cursor: menu Terminal → New Terminal).
+  - Digite:  git --version
+  - Se aparecer um número de versão (ex.: git version 2.x), está ok.
+
+--------------------------------------------------------------------------------
+PARTE 2 — Abrir o terminal NA PASTA CERTA DO PROJETO
+--------------------------------------------------------------------------------
+
+O projeto precisa estar em:
+  C:\Users\Notebook\Desktop\grace
+
+No Cursor:
+  - Menu File → Open Folder → escolha a pasta "grace" no Desktop.
+  - Abra o Terminal (Terminal → New Terminal).
+  - O prompt deve mostrar que você está dentro de "grace".
+
+No PowerShell (se não usar Cursor):
+  - Pressione Tecla Windows + X e escolha "Terminal" ou "PowerShell".
+  - Digite EXATAMENTE (Enter no final):
+
+      cd C:\Users\Notebook\Desktop\grace
+
+  - Confirme que listar arquivos mostra "client" e "server":
+
+      dir
+
+--------------------------------------------------------------------------------
+PARTE 3 — Enviar o projeto para o GitHub (comandos na ordem)
+--------------------------------------------------------------------------------
+
+Copie UM comando por vez, cole no terminal, pressione Enter e espere terminar
+antes do próximo.
+
+IMPORTANTE: A pasta .gitignore do projeto já evita enviar coisas pesadas
+(node_modules, senhas em .env, etc.). Não apague o .gitignore.
+
+--- 3.1 Iniciar o Git nesta pasta (só precisa fazer uma vez) ---
+
+  git init
+
+Se disser "Reinitialized" tudo bem — significa que já existia.
+
+--- 3.2 Dizer quem você é (GitHub pede isso uma vez no PC) ---
+
+Use o MESMO e-mail da sua conta GitHub:
+
+  git config user.email "seu-email@exemplo.com"
+  git config user.name "Cleber Antunes"
+
+(Troque o e-mail e o nome pelos seus.)
+
+--- 3.3 Marcar todos os arquivos para enviar ---
+
+  git add .
+
+--- 3.4 Criar o primeiro "pacote" (commit) ---
+
+  git commit -m "Primeiro envio do projeto Rede Assistência"
+
+Se aparecer "nothing to commit" pode ser que já tinha commitado antes — pode
+pular para o passo 3.5.
+
+Se aparecer erro dizendo que não sabe quem você é, volte ao 3.2.
+
+--- 3.5 Ligar esta pasta ao repositório do GitHub ---
+
+  git remote add origin https://github.com/CleberAntunes0415/ProjetoGrace.git
+
+Se der erro "remote origin already exists", use em vez disso:
+
+  git remote set-url origin https://github.com/CleberAntunes0415/ProjetoGrace.git
+
+--- 3.6 Nomear a branch principal como "main" ---
+
+  git branch -M main
+
+--- 3.7 ENVIAR para o GitHub (aqui ele pode pedir login) ---
+
+  git push -u origin main
+
+O que pode acontecer:
+
+  A) Uma janela pedindo login do GitHub — faça login e autorize.
+
+  B) Pedir usuário e senha no terminal:
+     - Usuário: CleberAntunes0415
+     - Senha: NÃO use a senha da conta. Use um "Personal Access Token":
+       GitHub → seu avatar → Settings → Developer settings → Personal access tokens
+       → crie um token com permissão "repo" e cole como se fosse senha.
+
+  C) Erro dizendo que o remoto tem README e o seu não tem histórico em comum:
+     Então o GitHub criou um README ao criar o repo. Rode:
+
+       git pull origin main --allow-unrelated-histories
+
+     (Resolva conflito só se aparecer — em geral aceite mesclar.)
+     Depois:
+
+       git push -u origin main
+
+--------------------------------------------------------------------------------
+PARTE 4 — Conferir no site do GitHub
+--------------------------------------------------------------------------------
+
+1. Atualize a página: https://github.com/CleberAntunes0415/ProjetoGrace
+2. Você deve VER pastas "client" e "server", README.md, etc.
+3. Se ainda estiver vazio, o push não funcionou — leia a mensagem de erro no
+   terminal ou me envie um print.
+
+--------------------------------------------------------------------------------
+PARTE 5 — Depois disso: Render (bem resumido)
+--------------------------------------------------------------------------------
+
+Quando o GitHub JÁ mostrar os arquivos do projeto:
+
+1. Entre em https://render.com
+2. New → Web Service → conecte o GitHub → escolha o repositório "ProjetoGrace"
+3. Use os comandos que estão no README.md do projeto na seção do Render
+   (Build Command, Start Command, variáveis SERVE_STATIC, JWT_SECRET, CLIENT_ORIGIN)
+
+O CLIENT_ORIGIN tem que ser exatamente a URL que o Render mostrar, tipo:
+  https://nome-que-voce-escolheu.onrender.com
+
+================================================================================
+  Resumo em uma frase
+================================================================================
+
+Ignore o "echo" da página do GitHub; no PC, na pasta grace, rode git init,
+git add, git commit, git remote, git push — aí o GitHub passa a mostrar seu
+código e o Render consegue puxar de lá.
